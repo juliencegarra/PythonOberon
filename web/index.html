@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Oberon</title>
+<style>
+  :root {
+    --bg: #1d1f21; --panel: #26292c; --text: #e6e6e6; --muted: #9aa0a6;
+    --accent: #e0b44c; --border: #3a3e42;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header h1 span { color: var(--accent); }
+  #status { color: var(--muted); flex: 1; min-width: 200px; }
+  #stats { color: var(--accent); font-variant-numeric: tabular-nums; }
+  button, label.btn { background: #34383c; color: var(--text); border: 1px solid var(--border);
+    border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer; }
+  button:hover, label.btn:hover { border-color: var(--accent); }
+  main { display: flex; justify-content: center; padding: 12px 16px; overflow-x: auto; }
+  #screen-wrap { position: relative; flex: none; }
+  /* The canvas is sized in main.js so that one Oberon pixel = a whole number of screen pixels. */
+  canvas { display: block; image-rendering: pixelated;
+    background: #000; cursor: none; outline: 1px solid var(--border); }
+  canvas.smooth { image-rendering: auto; }
+  select { background: #34383c; color: var(--text); border: 1px solid var(--border);
+    border-radius: 4px; padding: 3px 6px; font: inherit; }
+  canvas:focus { outline: 1px solid var(--accent); }
+  #help { max-width: 1024px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: 13px; }
+  #help kbd { background: #34383c; border: 1px solid var(--border); border-radius: 3px; padding: 0 4px;
+    color: var(--text); font-size: 12px; }
+  details summary { cursor: pointer; color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Project Oberon <span>in Python</span></h1>
+  <span id="status">Starting…</span>
+  <span id="stats"></span>
+  <label title="Display size">Zoom
+    <select id="zoom">
+      <option value="auto">Auto (sharp)</option>
+      <option value="1">1× (exact pixels)</option>
+      <option value="2">2×</option>
+      <option value="3">3×</option>
+      <option value="fit">Fit window (blurry)</option>
+    </select></label>
+  <button id="btn-reset" title="Reset the RISC-5 CPU (reboots Oberon)">Reset</button>
+  <button id="btn-download" title="Download the current disk image">Download disk</button>
+  <button id="btn-clear" title="Forget the changes saved in this browser">Forget saved changes</button>
+</header>
+<main>
+  <div id="screen-wrap">
+    <canvas id="screen" width="1024" height="768" tabindex="0"></canvas>
+  </div>
+</main>
+<div id="help">
+  <details open>
+    <summary>How to use Oberon</summary>
+    <p>Oberon uses a three-button mouse:
+      <b>left</b> sets the caret / points,
+      <b>middle</b> executes the command under the mouse (e.g. <code>Hilbert.Draw</code>),
+      <b>right</b> selects text.
+      No middle button? Hold <kbd>Alt</kbd> (acts as the middle button), or <kbd>Alt</kbd>+click.
+      <kbd>Esc</kbd> removes selections and marks, <kbd>F1</kbd> sets the star marker.
+      Paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>) types the clipboard text at the caret.</p>
+    <p>Try: middle-click <code>Hilbert.Draw</code> or <code>Stars.Open</code> in System.Tool.
+      To compile: type a module, select it (right button), then middle-click <code>ORP.Compile @</code>.
+      Files you save are kept in this browser (IndexedDB).</p>
+    <p>The whole RISC-5 computer — CPU, floating point unit, SD card, keyboard, mouse and display —
+      is emulated in Python running on <a href="https://pyodide.org" style="color:var(--accent)">Pyodide</a>.
+      Software &copy; N. Wirth, J. Gutknecht, P. Reed — <a href="https://www.projectoberon.net/" style="color:var(--accent)">projectoberon.net</a>.</p>
+  </details>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

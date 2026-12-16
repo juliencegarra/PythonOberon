@@ -1,0 +1,4 @@
+*.dsk binary
+*.Fnt binary
+*.Lib binary
+sources/*.txt -text
