@@ -9,6 +9,9 @@ editor and the Oberon compiler. This repository emulates that computer in pure P
 desktop (Tkinter) and in the browser through [Pyodide](https://pyodide.org) (Python compiled
 to WebAssembly).
 
+Background: [Toward Leaner Software (and Interfaces)](https://juliencegarra.github.io/blog/toward-leaner-software.html),
+a blog post on Wirth's plea for lean software.
+
 ▶ **Try it online: <https://juliencegarra.github.io/PythonOberon/>**. Nothing to install;
 Oberon boots in a few seconds.
 
